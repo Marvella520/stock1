@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>會長股 新手入門完整指南</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:#C9A84C; --gold-light:#F0D080; --gold-dark:#8B6914;
+  --deep:#0D1117; --deep2:#161B22;
+  --text:#E6EDF3; --text-muted:#8B949E;
+  --green:#3FB950; --red:#F85149; --blue:#58A6FF;
+  --purple:#BC8CFF; --orange:#FFA657;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--deep);color:var(--text);line-height:1.9;font-size:17px;overflow-x:hidden;}
+
+/* ── 頂部導覽（全站唯一一組）── */
+.top-nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(13,17,23,0.96);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(201,168,76,0.15);
+  padding:10px 16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
+}
+.top-nav-btn{
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+  border-radius:100px;padding:9px 20px;cursor:pointer;font-size:15px;
+  font-family:'Noto Sans TC',sans-serif;color:var(--text-muted);transition:all .25s;white-space:nowrap;
+}
+.top-nav-btn:hover{background:rgba(201,168,76,0.12);border-color:rgba(201,168,76,0.4);color:var(--gold);}
+.top-nav-btn.active{background:rgba(201,168,76,0.18);border-color:var(--gold);color:var(--gold);font-weight:700;}
+
+/* ── HERO ── */
+.hero{
+  min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:60px 24px 80px;position:relative;
+  background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,.13) 0%,transparent 60%),
+             radial-gradient(ellipse at 80% 80%,rgba(88,166,255,.07) 0%,transparent 50%),
+             var(--deep);overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(201,168,76,.03) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(201,168,76,.03) 1px,transparent 1px);
+  background-size:50px 50px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);
+  border-radius:100px;padding:6px 20px;font-size:14px;color:var(--gold);margin-bottom:28px;position:relative;
+}
+.hero h1{
+  font-family:'Noto Serif TC',serif;font-size:clamp(2.6rem,9vw,5.5rem);font-weight:700;
+  line-height:1.2;margin-bottom:18px;
+  background:linear-gradient(135deg,#F0D080 0%,#C9A84C 50%,#9B7820 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative;
+}
+.hero-sub{font-size:clamp(1rem,3vw,1.2rem);color:var(--text-muted);max-width:560px;margin:0 auto 52px;position:relative;}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap;justify-content:center;margin-bottom:52px;position:relative;}
+.stat-item{text-align:center;}
+.stat-num{font-size:2.2rem;font-weight:900;color:var(--gold);display:block;}
+.stat-label{font-size:13px;color:var(--text-muted);letter-spacing:.08em;}
+.hero-cta{
+  background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.4);
+  border-radius:100px;padding:14px 40px;font-size:17px;font-weight:700;color:var(--gold);
+  cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:all .3s;position:relative;
+}
+.hero-cta:hover{background:rgba(201,168,76,.25);transform:translateY(-2px);}
+
+/* ── SECTIONS ── */
+.section{display:none;padding:48px 24px 80px;max-width:900px;margin:0 auto;animation:fadeUp .4s ease;}
+.section.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+.section-title{font-family:'Noto Serif TC',serif;font-size:clamp(1.8rem,5vw,2.4rem);font-weight:700;margin-bottom:10px;}
+.section-title span{color:var(--gold);}
+.section-desc{color:var(--text-muted);font-size:17px;margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.08);}
+
+/* ── CARDS ── */
+.card{background:var(--deep2);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:28px;margin-bottom:20px;transition:border-color .3s;}
+.card:hover{border-color:rgba(201,168,76,.3);}
+.card-title{font-size:19px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.card-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.icon-gold{background:rgba(201,168,76,.15);} .icon-green{background:rgba(63,185,80,.15);}
+.icon-blue{background:rgba(88,166,255,.15);} .icon-purple{background:rgba(188,140,255,.15);}
+.card p{color:var(--text-muted);font-size:16px;line-height:1.9;}
+
+/* ── COMPARE ── */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+@media(max-width:600px){.compare-grid{grid-template-columns:1fr;}}
+.compare-card{border-radius:16px;padding:24px;}
+.compare-bad{background:rgba(248,81,73,.08);border:1px solid rgba(248,81,73,.2);}
+.compare-good{background:rgba(63,185,80,.08);border:1px solid rgba(63,185,80,.2);}
+.compare-label{font-size:13px;letter-spacing:.12em;font-weight:700;margin-bottom:14px;}
+.compare-bad .compare-label{color:var(--red);} .compare-good .compare-label{color:var(--green);}
+.compare-item{font-size:15px;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:flex-start;gap:8px;}
+.compare-item:last-child{border-bottom:none;}
+.compare-item::before{flex-shrink:0;margin-top:3px;}
+.compare-bad .compare-item::before{content:'✕';color:var(--red);}
+.compare-good .compare-item::before{content:'✓';color:var(--green);}
+
+/* ── THREE LISTS ── */
+.list-system{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px;}
+@media(max-width:680px){.list-system{grid-template-columns:1fr;}}
+.list-card{border-radius:16px;padding:24px;}
+.list-A{background:linear-gradient(135deg,rgba(248,81,73,.1),rgba(248,81,73,.03));border:1px solid rgba(248,81,73,.25);}
+.list-B{background:linear-gradient(135deg,rgba(255,166,87,.1),rgba(255,166,87,.03));border:1px solid rgba(255,166,87,.25);}
+.list-C{background:linear-gradient(135deg,rgba(63,185,80,.1),rgba(63,185,80,.03));border:1px solid rgba(63,185,80,.25);}
+.list-badge{display:inline-block;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:700;letter-spacing:.1em;margin-bottom:12px;}
+.list-A .list-badge{background:rgba(248,81,73,.2);color:var(--red);}
+.list-B .list-badge{background:rgba(255,166,87,.2);color:var(--orange);}
+.list-C .list-badge{background:rgba(63,185,80,.2);color:var(--green);}
+.list-range{font-size:22px;font-weight:900;margin-bottom:6px;}
+.list-A .list-range{color:var(--red);} .list-B .list-range{color:var(--orange);} .list-C .list-range{color:var(--green);}
+.list-card h3{font-size:16px;font-weight:700;margin-bottom:10px;}
+.list-card p{font-size:13px;color:var(--text-muted);line-height:1.7;}
+
+/* ── TABLE ── */
+.train-table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:15px;}
+.train-table th{background:rgba(201,168,76,.1);color:var(--gold);padding:14px 10px;text-align:center;font-size:14px;border-bottom:1px solid rgba(201,168,76,.2);}
+.train-table td{padding:14px 10px;text-align:center;border-bottom:1px solid rgba(255,255,255,.05);color:var(--text-muted);}
+.train-table td:first-child{text-align:left;font-weight:500;color:var(--text);}
+.train-table tr:hover td{background:rgba(255,255,255,.02);}
+.amt{font-weight:700;} .c0{color:#444;} .c1{color:var(--orange);} .c2{color:#E0903A;} .c3{color:var(--red);} .c4{color:#FF3B2F;}
+.total{color:var(--gold);font-weight:900;} .row-hl td{background:rgba(248,81,73,.05);}
+
+/* ── STEPS ── */
+.steps{counter-reset:step;display:flex;flex-direction:column;gap:16px;}
+.step{background:var(--deep2);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:24px 24px 24px 72px;position:relative;transition:border-color .3s;}
+.step:hover{border-color:rgba(201,168,76,.3);}
+.step::before{counter-increment:step;content:counter(step);position:absolute;left:20px;top:20px;width:36px;height:36px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--gold);font-size:15px;}
+.step h3{font-size:18px;font-weight:700;margin-bottom:8px;}
+.step p{font-size:16px;color:var(--text-muted);line-height:1.9;}
+.step-tip{margin-top:10px;background:rgba(201,168,76,.08);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 8px 8px 0;font-size:15px;color:var(--gold-light);}
+
+/* ── CASES ── */
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.case-card{background:var(--deep2);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:24px;transition:border-color .3s,transform .3s;}
+.case-card:hover{border-color:rgba(201,168,76,.3);transform:translateY(-2px);}
+.case-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);}
+.case-name{font-size:17px;font-weight:700;margin-bottom:4px;}
+.case-tag{font-size:13px;color:var(--text-muted);margin-bottom:14px;}
+.case-result{background:rgba(63,185,80,.08);border:1px solid rgba(63,185,80,.2);border-radius:10px;padding:12px;margin-bottom:14px;}
+.case-result-num{font-size:1.7rem;font-weight:900;color:var(--green);}
+.case-result-label{font-size:13px;color:var(--text-muted);}
+.case-desc{font-size:15px;color:var(--text-muted);line-height:1.8;}
+.yt-btn{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:8px 18px;background:rgba(255,0,0,.1);border:1px solid rgba(255,0,0,.22);border-radius:100px;color:#FF5555;font-size:13px;font-weight:600;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:all .3s;}
+.yt-btn:hover{background:rgba(255,0,0,.2);border-color:rgba(255,0,0,.45);}
+
+/* ── BOXES ── */
+.highlight-box{background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.2);border-radius:12px;padding:22px 26px;margin:20px 0;}
+.highlight-box h4{color:var(--gold);font-size:16px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.highlight-box p,.highlight-box li{font-size:15px;color:var(--text-muted);line-height:1.9;}
+.highlight-box ul{padding-left:18px;} .highlight-box li{margin-bottom:6px;}
+.warning-box{background:rgba(248,81,73,.06);border:1px solid rgba(248,81,73,.2);border-radius:12px;padding:22px 26px;margin:20px 0;}
+.warning-box h4{color:var(--red);font-size:16px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.warning-box p,.warning-box li{font-size:15px;color:var(--text-muted);line-height:1.9;}
+.warning-box ul{padding-left:18px;}
+
+/* ── FAQ ── */
+.faq-item{border-bottom:1px solid rgba(255,255,255,.06);padding:22px 0;}
+.faq-q{font-size:17px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;}
+.faq-q::after{content:'+';color:var(--gold);font-size:22px;flex-shrink:0;transition:transform .3s;}
+.faq-item.open .faq-q::after{transform:rotate(45deg);}
+.faq-a{display:none;padding-top:14px;font-size:16px;color:var(--text-muted);line-height:1.9;}
+.faq-item.open .faq-a{display:block;}
+
+/* ── MISC ── */
+.divider{height:1px;background:linear-gradient(to right,transparent,rgba(201,168,76,.3),transparent);margin:32px 0;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:600px){.two-col{grid-template-columns:1fr;}}
+.money-flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin:24px 0;}
+.money-box{text-align:center;background:var(--deep2);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px 20px;min-width:110px;}
+.money-box .num{font-size:1.2rem;font-weight:900;color:var(--gold);}
+.money-box .lbl{font-size:12px;color:var(--text-muted);margin-top:4px;}
+.money-arrow{font-size:20px;color:var(--gold-dark);}
+.tag{display:inline-block;border-radius:6px;padding:4px 12px;font-size:13px;font-weight:600;margin:3px;}
+.tag-gold{background:rgba(201,168,76,.15);color:var(--gold);}
+.tag-green{background:rgba(63,185,80,.15);color:var(--green);}
+.tag-blue{background:rgba(88,166,255,.15);color:var(--blue);}
+</style>
+</head>
+<body>
+
+<!-- ══ 頂部導覽（全站唯一一組，不重複） ══ -->
+<nav class="top-nav">
+  <button class="top-nav-btn active" onclick="showSection('hero')">🏠 首頁</button>
+  <button class="top-nav-btn" onclick="showSection('concept')">💡 觀念篇</button>
+  <button class="top-nav-btn" onclick="showSection('system')">📊 系統篇</button>
+  <button class="top-nav-btn" onclick="showSection('action')">🚀 行動篇</button>
+  <button class="top-nav-btn" onclick="showSection('mindset')">🧠 心態篇</button>
+  <button class="top-nav-btn" onclick="showSection('faq')">❓ 常見問題</button>
+</nav>
+
+<!-- ══ HERO ══ -->
+<div class="section active" id="hero" style="max-width:100%;padding:0;">
+  <div class="hero">
+    <div class="hero-badge">✦ 阿伯講股群 · 完全免費</div>
+    <h1>會長股<br>新手完整指南</h1>
+    <p class="hero-sub">從開戶到收割，一步一步帶你了解這套存股系統</p>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-num">200+</span><span class="stat-label">持股檔數</span></div>
+      <div class="stat-item"><span class="stat-num">800</span><span class="stat-label">資金控管次數</span></div>
+      <div class="stat-item"><span class="stat-num">100%+</span><span class="stat-label">目標獲利才飛出</span></div>
+      <div class="stat-item"><span class="stat-num">5～7年</span><span class="stat-label">存股心智成熟期</span></div>
+    </div>
+    <button class="hero-cta" onclick="showSection('concept')">開始閱讀 →</button>
+  </div>
+</div>
+
+<!-- ══ 1. 觀念篇 ══ -->
+<div class="section" id="concept">
+  <div class="section-title">💡 先破舊觀念<span>，再學新方法</span></div>
+  <div class="section-desc">會長股的邏輯跟你過去學的投資完全相反。先理解「為什麼」，才能真正做到「怎麼做」。</div>
+
+  <div class="compare-grid">
+    <div class="compare-card compare-bad">
+      <div class="compare-label">❌ 一般人的投資思維</div>
+      <div class="compare-item">看到股票跌→恐慌賣出</div>
+      <div class="compare-item">自己研究選股、猜漲跌</div>
+      <div class="compare-item">股價高才覺得「安全」</div>
+      <div class="compare-item">追熱門股、跟著新聞買</div>
+      <div class="compare-item">一次重押少數幾檔</div>
+      <div class="compare-item">帳面虧損就覺得賠錢了</div>
+    </div>
+    <div class="compare-card compare-good">
+      <div class="compare-label">✓ 會長股的思維</div>
+      <div class="compare-item">看到股票跌→開心加碼</div>
+      <div class="compare-item">不選股，跟著清單買</div>
+      <div class="compare-item">股價越低越是機會</div>
+      <div class="compare-item">只買低檔，不追熱門</div>
+      <div class="compare-item">分散200檔，不重押</div>
+      <div class="compare-item">不賣出就沒有真正虧損</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-gold">🚂</div>核心比喻：把存股當作開火車</div>
+    <p>火車一旦啟動，沿途每個站都要停靠（分批買進）。不管哪個站的票價貴或便宜，你都要上車——因為目的地（獲利100%以上）才是重點，不是在哪一站上車。<br><br>跌深的股票就像「打折的車票」，當然要多買幾張；價格高一點的就少買一點，但不能完全不買，因為你不知道火車什麼時候開動。</p>
+  </div>
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-green">🌾</div>農夫 vs 獵人：你要選哪一種？</div>
+    <p><strong style="color:var(--red)">獵人模式</strong>：每天盯著市場，追熱門股、看消息、搶短線。消耗大量精力，但常常追高殺低被割韭菜。<br><br><strong style="color:var(--green)">農夫模式</strong>：在低點播種（買進），耐心等待（持有），豐收時收割（飛出去）。不需要每天緊張，靠紀律與時間致富。<br><br>會長股是農夫的方式，用時間換取財富，不靠運氣靠紀律。</p>
+  </div>
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-blue">💰</div>為什麼跌了要買？「帳面虧損」≠「真正虧損」</div>
+    <p>股票跌了，只要你不賣出，就只是帳面數字變動，不是真正的損失。<br><br>真正的虧損只發生在「低點賣出」的那一刻。<br><br>所以會長股的核心紀律是：<strong style="color:var(--gold)">永遠不在低點賣出，跌越深反而要買越多。</strong>等待股價回升，損益超過100%時才收割（飛出去）。</p>
+  </div>
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-purple">🎯</div>為什麼不用自己選股？</div>
+    <p>自己選股有兩大問題：<br>1. 散戶的資訊永遠落後主力，選錯的機率很高<br>2. 情緒容易干擾判斷，追高殺低<br><br>會長已花費大量時間研究，整理出三張清單。新人只需要<strong style="color:var(--gold)">不挑不選，按清單買一輪</strong>，把選股的判斷交給會長，自己專注在資金管理和心態維持。</p>
+  </div>
+</div>
+
+<!-- ══ 2. 系統篇 ══ -->
+<div class="section" id="system">
+  <div class="section-title">📊 三張清單<span>，動態浮動</span></div>
+  <div class="section-desc">會長股的核心是三張動態清單，股票會根據會長的損益%自動在清單之間流動。</div>
+
+  <div class="list-system">
+    <div class="list-card list-A">
+      <div class="list-badge">A 清單</div>
+      <div class="list-range">≦ 5%</div>
+      <h3>必買清單</h3>
+      <p>會長損益在5%以下（含虧損）的股票。最便宜的核心倉位，優先全數買入。約79～200檔。</p>
+    </div>
+    <div class="list-card list-B">
+      <div class="list-badge">B 清單</div>
+      <div class="list-range">5%～20%</div>
+      <h3>損益清單</h3>
+      <p>會長損益介於5%～20%的股票。用火車票價表買法加碼，持續累積，等待飛出去。</p>
+    </div>
+    <div class="list-card list-C">
+      <div class="list-badge">C 清單</div>
+      <div class="list-range">波段低點</div>
+      <h3>小酌起漲股</h3>
+      <p>有上限價的波段機會股。A、B清單買完後，用剩餘資金小酌補倉，擴大打擊面。</p>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <h4>⚡ 重要：清單是動態浮動的</h4>
+    <p>一支股票今天在A清單（損益-30%），如果股價上漲、損益回升到15%，就會自動移到B清單。清單分類每天都可能變動，跟著會長的即時損益走，不是固定不變的。</p>
+  </div>
+  <div class="divider"></div>
+
+  <h3 style="font-size:19px;font-weight:700;margin-bottom:18px;">🚂 B清單買法：火車票價表</h3>
+  <p style="font-size:15px;color:var(--text-muted);margin-bottom:16px;">損益越低（越便宜）買越多，損益越高（越貴）買越少。以五年400萬、一份資金5,000元為例：</p>
+  <div style="overflow-x:auto;border-radius:12px;border:1px solid rgba(255,255,255,.08);">
+    <table class="train-table">
+      <thead><tr><th>會長損益%</th><th>第一次</th><th>第二次</th><th>第三次</th><th>第四次</th><th>第五次</th><th>合計</th></tr></thead>
+      <tbody>
+        <tr><td>15.01%～20%</td><td class="amt c0">600</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="total">600</td></tr>
+        <tr><td>10.01%～15%</td><td class="amt c0">600</td><td class="amt c1">600</td><td>—</td><td>—</td><td>—</td><td class="total">1,200</td></tr>
+        <tr><td>5.01%～10%</td><td class="amt c0">600</td><td class="amt c1">600</td><td class="amt c2">1,400</td><td>—</td><td>—</td><td class="total">2,600</td></tr>
+        <tr class="row-hl"><td>0.01%～5%（進A清單）</td><td class="amt c0">600</td><td class="amt c1">600</td><td class="amt c2">1,400</td><td class="amt c3">2,400</td><td>—</td><td class="total">5,000</td></tr>
+        <tr class="row-hl"><td>≦ 0%（虧損最多買）</td><td class="amt c0">600</td><td class="amt c1">600</td><td class="amt c2">1,400</td><td class="amt c3">2,400</td><td class="amt c4">5,000</td><td class="total">10,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13px;color:var(--text-muted);margin-top:8px;">* 以五年400萬資金計算，一份資金為5,000元為例</p>
+  <div class="divider"></div>
+
+  <h3 style="font-size:19px;font-weight:700;margin-bottom:18px;">🥂 C清單買法：小酌起漲股</h3>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title" style="color:var(--blue);">買法一：每跌5%加倍買</div>
+      <p>第一次買 <strong style="color:var(--text)">100元</strong><br>跌了5%→再買 <strong style="color:var(--orange)">200元</strong><br>再跌5%→再買 <strong style="color:var(--red)">400元</strong><br>以此類推，越跌越多<br><span style="color:var(--gold);font-size:13px;">⚠️ 注意有上限價，超過不追</span></p>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--purple);">買法二：十分之一份</div>
+      <p>第一次買一檔的 <strong style="color:var(--text)">1/10份</strong><br>跌了5%→再買 <strong style="color:var(--text)">100元</strong><br>再跌5%→再買 <strong style="color:var(--orange)">200元</strong><br>又跌5%→再買 <strong style="color:var(--red)">400元</strong><br><span style="color:var(--gold);font-size:13px;">⚠️ 注意有上限價，超過不追</span></p>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <h3 style="font-size:19px;font-weight:700;margin-bottom:16px;">🦅 何時「飛出去」？</h3>
+  <div class="card">
+    <p>會長股的出場門檻很高——通常要等到損益超過 <strong style="color:var(--green);font-size:1.2em">100%以上</strong> 才賣出，稱為「<strong style="color:var(--gold)">飛出去</strong>」。<br><br>5%～20%清單只是中途站，不是收割點。<br><br>會長偶爾也會小量賣出（稱為「<strong style="color:var(--orange)">苦肉計</strong>」），目的是降低成本、回收資金再加碼更低的股票，不是真正出場。</p>
+  </div>
+</div>
+
+<!-- ══ 3. 行動篇 ══ -->
+<div class="section" id="action">
+  <div class="section-title">🚀 第一步<span>，從這裡開始</span></div>
+  <div class="section-desc">具體告訴你第一天到第一個月要做什麼，讓你不再「不知道從哪裡開始」。</div>
+
+  <div class="steps">
+    <div class="step">
+      <h3>開一個便宜手續費的證券戶</h3>
+      <p>手續費方案要達到：<strong style="color:var(--gold)">盤中盤後 2.8折，最低1元</strong><br>推薦國泰證券：</p>
+      <div class="step-tip">有國泰銀行帳戶 → 直接線上開國泰證券戶<br>沒有 → 去國泰世華銀行實體辦理，同時申請28折低消方案</div>
+    </div>
+    <div class="step">
+      <h3>了解三張清單，從必買清單開始</h3>
+      <p>加入群組後，會長每天發布當日清單。<br>新人第一步：<strong style="color:var(--gold)">必買清單（A清單），不挑不選，全數買一輪</strong></p>
+      <div class="step-tip">每檔用約2,500元買零股（依自己資金調整）<br>目標是必買清單約80～200檔全部各買一次</div>
+    </div>
+    <div class="step">
+      <h3>計算你的「一份資金」</h3>
+      <p>用 <strong style="color:var(--gold)">800次資金控管法</strong> 計算每次買進金額：</p>
+      <div class="money-flow">
+        <div class="money-box"><div class="num">未來5年</div><div class="lbl">投資總額</div></div>
+        <div class="money-arrow">÷</div>
+        <div class="money-box"><div class="num">800</div><div class="lbl">次數</div></div>
+        <div class="money-arrow">=</div>
+        <div class="money-box"><div class="num" style="color:var(--green)">一份</div><div class="lbl">每次買進金額</div></div>
+      </div>
+      <div class="step-tip">例：五年預計投入400萬 ÷ 800 = 5,000元 = 一份資金<br>細化版：2,200次（每檔買11次，200檔）</div>
+    </div>
+    <div class="step">
+      <h3>每天掛單，持續蠶食</h3>
+      <p>必買清單沒買到的股票，<strong style="color:var(--gold)">每天全部掛著等待成交</strong>。<br>買到的股票移到另一個自選清單管理，避免重複買。</p>
+      <div class="step-tip">盤中買注意「胖手指」（誤觸），建議設定每日交易限額<br>上班族：前一晚掛好預掛單，不需要盯盤</div>
+    </div>
+    <div class="step">
+      <h3>建立幣倍表，追蹤持股狀況</h3>
+      <p>幣倍表是即時聯動盤中股價的管理工具，可以清楚看到每檔的損益%、倒車機會、哪些還需要加碼。</p>
+      <div class="step-tip">群組內有學長姐提供幣倍表範本<br>定期更新是關鍵，沒更新就像開車沒看儀表板</div>
+    </div>
+    <div class="step">
+      <h3>1,000萬以下只買零股</h3>
+      <p>資金未達1,000萬前，全程使用零股操作：<br>✓ 降低每次買入金額，保留更多子彈<br>✓ 不重押單一檔，分散200檔<br>✓ 手續費透過零股低消公式幾乎歸零</p>
+      <div class="step-tip">未滿80檔時，可用100元買「小酌股」擴大持股數量</div>
+    </div>
+    <div class="step">
+      <h3>建立三池護城河</h3>
+      <p>投資前先確保三個帳戶獨立：</p>
+      <div class="two-col" style="margin-top:12px;">
+        <div style="background:rgba(248,81,73,.06);border:1px solid rgba(248,81,73,.15);border-radius:10px;padding:16px;">
+          <div style="font-weight:700;color:var(--red);margin-bottom:6px;">🛡️ 緊急預備金</div>
+          <div style="font-size:14px;color:var(--text-muted)">生活費3～6個月，不動用於投資</div>
+        </div>
+        <div style="background:rgba(255,166,87,.06);border:1px solid rgba(255,166,87,.15);border-radius:10px;padding:16px;">
+          <div style="font-weight:700;color:var(--orange);margin-bottom:6px;">💰 投資準備金</div>
+          <div style="font-size:14px;color:var(--text-muted)">專門用於買股，不混用</div>
+        </div>
+      </div>
+      <div style="background:rgba(88,166,255,.06);border:1px solid rgba(88,166,255,.15);border-radius:10px;padding:16px;margin-top:12px;">
+        <div style="font-weight:700;color:var(--blue);margin-bottom:6px;">⚡ 借力資金（視能力而定）</div>
+        <div style="font-size:14px;color:var(--text-muted)">信貸/房貸增貸，需預留2～3年還款緩衝，不勉強</div>
+      </div>
+    </div>
+    <div class="step">
+      <h3>多聽群聊，吸收前輩經驗</h3>
+      <p>群組內每天有大量學長姐的操作分享、心得與討論。新人最快的進步方式就是多聽、多問，減少走錯路的機會。</p>
+      <div class="step-tip">閱讀「新人30則」是必修功課<br>有問題先搜尋群組歷史訊息，再發問</div>
+    </div>
+  </div>
+
+  <div class="warning-box" style="margin-top:32px;">
+    <h4>⚠️ 新手常見錯誤</h4>
+    <ul>
+      <li>必買清單期間買整張（整股）→ 資金很快用完，後面無法加碼</li>
+      <li>重押某一檔 → 打破分散原則，一旦那檔跌深損失很大</li>
+      <li>股價跌了就賣出 → 這是最大的錯誤，等於真的虧損</li>
+      <li>沒有更新幣倍表 → 不知道哪些股票需要補倉</li>
+      <li>等「最低點」才買 → 最低點永遠只有回頭看才知道</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══ 4. 心態篇 ══ -->
+<div class="section" id="mindset">
+  <div class="section-title">🧠 心態<span>決定你能走多遠</span></div>
+  <div class="section-desc">技術只是工具，心態才是讓你撐過垃圾時間、最終收割的關鍵。這裡有真實學長姐的故事。</div>
+
+  <div class="cases">
+    <div class="case-card">
+      <div class="case-avatar">👦</div>
+      <div class="case-name">冠嗣學長</div>
+      <div class="case-tag">26歲入場 · 7年歷程</div>
+      <div class="case-result"><div class="case-result-num">1,900萬</div><div class="case-result-label">從16萬起步，7年後總資產</div></div>
+      <div class="case-desc">每年穩定獲利100萬以上，113年股利20萬。善用信貸逐步放大，持股從500張成長至1,000張，並提領200萬購屋。</div>
+      <button class="yt-btn" onclick="openYT('k8zLt_niEz4')">▶ 觀看完整分享</button>
+    </div>
+    <div class="case-card">
+      <div class="case-avatar">💪</div>
+      <div class="case-name">富逸學長</div>
+      <div class="case-tag">負債600萬逆轉人生</div>
+      <div class="case-result"><div class="case-result-num">財務自由</div><div class="case-result-label">從負債到自由的完整旅程</div></div>
+      <div class="case-desc">從生活困境出發，靠勞貸與房貸增貸放大資金母數，大跌大買、小跌小買，把握黑天鵝機會超車。</div>
+      <button class="yt-btn" onclick="openYT('pkuQ7b4e0zk')">▶ 觀看完整分享</button>
+    </div>
+    <div class="case-card">
+      <div class="case-avatar">🎯</div>
+      <div class="case-name">Alan學長</div>
+      <div class="case-tag">從獵人轉型為農夫</div>
+      <div class="case-result"><div class="case-result-num">翻近2倍</div><div class="case-result-label">年獲利從5.9萬→17萬</div></div>
+      <div class="case-desc">原本質疑會長股是詐騙，深入了解後茅塞頓開。善用信貸+房貸增貸，完全轉型為穩健農夫型投資者。</div>
+      <button class="yt-btn" onclick="openYT('OsiadAnkyTU')">▶ 觀看完整分享</button>
+    </div>
+    <div class="case-card">
+      <div class="case-avatar">👩</div>
+      <div class="case-name">艾琳班長</div>
+      <div class="case-tag">7年半實戰歷程</div>
+      <div class="case-result"><div class="case-result-num">7.5年</div><div class="case-result-label">蠶食鯨吞，持續建倉</div></div>
+      <div class="case-desc">不論資金多少，有錢就鯨吞，沒錢就零股蠶食。一次最多下單25檔，不等最低點，次低點就果斷出手。</div>
+      <button class="yt-btn" onclick="openYT('jHQSq4TeQy8')">▶ 觀看完整分享</button>
+    </div>
+    <div class="case-card">
+      <div class="case-avatar">👨‍👩‍👧‍👦</div>
+      <div class="case-name">小銘學長</div>
+      <div class="case-tag">家族式操作</div>
+      <div class="case-result"><div class="case-result-num">5帳戶</div><div class="case-result-label">管理全家300+檔股票</div></div>
+      <div class="case-desc">管理全家5個帳戶、300多檔股票，用備用手機分流管理不漏單。建立「1比3規則」教小孩存股。</div>
+      <button class="yt-btn" onclick="openYT('TCzbz05Io5E')">▶ 觀看完整分享</button>
+    </div>
+    <div class="case-card">
+      <div class="case-avatar">💎</div>
+      <div class="case-name">思穎學姊</div>
+      <div class="case-tag">衝刺千萬富翁班</div>
+      <div class="case-result"><div class="case-result-num">升班</div><div class="case-result-label">從保守布局到主動強攻</div></div>
+      <div class="case-desc">為爭取資訊優先權積極升班。策略從「摸底」轉為「強攻」，善用房貸增貸放大母數。</div>
+      <button class="yt-btn" onclick="openYT('DlYpxMp_qpc')">▶ 觀看完整分享</button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-gold">⏰</div>存股最難熬的：「垃圾時間」</div>
+    <p>股市一個經濟小循環約需4～6年。在大盤長期下跌整理的階段，帳面可能持續虧損，感覺什麼都沒動靜，這叫「<strong style="color:var(--gold)">垃圾時間</strong>」。<br><br>但真正懂得存股的人知道：垃圾時間才是<strong style="color:var(--green)">最寶貴的布局期</strong>——找錢、存錢、買便宜，為下一波主升段做好準備。</p>
+  </div>
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-green">🌱</div>存股初期必經：「魔怔期」</div>
+    <p>剛開始存股，很容易進入「魔怔期」——連剪頭髮都捨不得，看到任何消費都換算成「這可以買幾股」。<br><br>重要的是：<strong style="color:var(--gold)">節省不是委屈，而是為未來播種。辛苦一陣子，幸福一輩子。</strong></p>
+  </div>
+  <div class="highlight-box">
+    <h4>💬 巴菲特說</h4>
+    <p style="font-size:17px;color:var(--text);font-style:italic;margin-bottom:8px;">「不是每個人都能接受慢慢變有錢。」</p>
+    <p>這正是會長股的精神——不求快速暴富，而是靠紀律與時間，讓複利為你工作。</p>
+  </div>
+</div>
+
+<!-- ══ 5. 常見問題 ══ -->
+<div class="section" id="faq">
+  <div class="section-title">❓ 常見問題<span>，一次解答</span></div>
+  <div class="section-desc">新人最常問的問題整理在這裡，看完能省下大量時間。</div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">會長股是詐騙嗎？資金安全嗎？</div>
+    <div class="faq-a">完全安全。資金是買在<strong>自己名下的證券帳戶</strong>，不是交給任何人操作。所有買賣都由你自己執行，群組完全免費，沒有任何收費。</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">我只有幾萬元，可以開始嗎？</div>
+    <div class="faq-a">可以。會長股以零股操作為主，每檔只需要幾百到幾千元。有多少資金就照比例計算「一份資金」，無論資金大小，原則都一樣：持續、分散、不重押。</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">必買清單裡的股票都是虧損的，很危險？</div>
+    <div class="faq-a">必買清單的股票是「會長目前損益為虧損或微利」，但這不代表公司有問題。這些股票是在低檔被選入的標的，我們在更低的位置買入，風險反而更小，等待股價回升後收割。</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">股票跌了很多，我要不要停損賣出？</div>
+    <div class="faq-a">不要。這是會長股最核心的紀律：<strong>永遠不在低點賣出</strong>。賣出才是真正確認虧損。持有期間的帳面虧損只是數字，只要公司沒有倒閉，耐心持有、等待價格回升才是正確做法。股價跌了，反而要考慮是否加碼。</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">借錢投資安全嗎？一定要借嗎？</div>
+    <div class="faq-a">借力使力是加速財富累積的方法，但不是必須的。先用自有資金操作完全沒問題。想使用信貸或房貸增貸，務必：1）先預留2～3年的還款金；2）不要因為投資讓生活產生壓力；3）了解自己的還款能力再決定。</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">什麼時候可以賣股票（飛出去）？</div>
+    <div class="faq-a">通常要等到損益超過100%以上才賣出，稱為「飛出去」。5%～20%的損益清單只是中途站，不要太早賣。偶爾會長會小量賣出（苦肉計），目的是降低成本回收資金，不是真正出場。</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">我上班沒有時間盯盤怎麼辦？</div>
+    <div class="faq-a">完全不需要盯盤！前一晚掛好預掛單，白天利用短暫休息時間確認即可。幣倍表也可以讓你在不盯盤的情況下，清楚掌握全部持股狀況。</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">三張清單是固定的嗎？</div>
+    <div class="faq-a">不是，三張清單是動態浮動的。每支股票的分類取決於「會長目前的損益%」，會隨股價每天變動。同一支股票今天在必買清單（損益-30%），股價漲了可能明天就移到5%～20%清單。</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">什麼是「鯨吞蠶食」？</div>
+    <div class="faq-a"><strong>蠶食</strong>：股價高或平穩時，持續小量買入零股（一點一點無感累積）。<br><br><strong>鯨吞</strong>：股價大跌時，集中大量買入。<br><br>兩者交替使用，達到「最低攤最高」的效果——把早期高點買入的成本，靠後續低點買入慢慢攤平。</div>
+  </div>
+
+  <div style="margin-top:40px;padding:32px;background:var(--deep2);border:1px solid rgba(201,168,76,.2);border-radius:16px;text-align:center;">
+    <div style="font-size:2rem;margin-bottom:12px;">🌱</div>
+    <div style="font-size:19px;font-weight:700;color:var(--gold);margin-bottom:10px;">準備好了嗎？</div>
+    <p style="font-size:15px;color:var(--text-muted);max-width:400px;margin:0 auto 20px;">加入阿伯講股群，完全免費。<br>會長與學長姐陪你一起走這條路。</p>
+    <span class="tag tag-gold">✓ 完全免費</span>
+    <span class="tag tag-green">✓ 資金在自己帳戶</span>
+    <span class="tag tag-blue">✓ 學長姐陪伴</span>
+    <span class="tag tag-gold">✓ 新人30則教材</span>
+  </div>
+</div>
+
+<!-- ══ YouTube Modal ══ -->
+<div id="ytModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9999;align-items:center;justify-content:center;padding:20px;">
+  <div style="width:100%;max-width:720px;position:relative;">
+    <button onclick="closeYT()" style="position:absolute;top:-48px;right:0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:8px 22px;color:#fff;cursor:pointer;font-family:'Noto Sans TC',sans-serif;font-size:15px;">✕ 關閉</button>
+    <div style="position:relative;padding-bottom:56.25%;height:0;">
+      <iframe id="ytFrame" src="" style="position:absolute;top:0;left:0;width:100%;height:100%;border-radius:12px;" frameborder="0" allow="autoplay;encrypted-media" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+const SECTIONS = ['hero','concept','system','action','mindset','faq'];
+
+function showSection(id) {
+  SECTIONS.forEach(s => document.getElementById(s).classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.top-nav-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', SECTIONS[i] === id);
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function toggleFaq(el) {
+  el.parentElement.classList.toggle('open');
+}
+
+function openYT(videoId) {
+  const modal = document.getElementById('ytModal');
+  document.getElementById('ytFrame').src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1';
+  modal.style.display = 'flex';
+}
+
+function closeYT() {
+  document.getElementById('ytModal').style.display = 'none';
+  document.getElementById('ytFrame').src = '';
+}
+
+document.getElementById('ytModal').addEventListener('click', function(e) {
+  if(e.target === this) closeYT();
+});
+</script>
+</body>
+</html>
